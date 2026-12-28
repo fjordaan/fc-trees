@@ -7,6 +7,7 @@
 
   let photo = PHOTOS.find(p => [p.number, p.id].includes(query.get('photo'))) || PHOTOS[0];
   let set = 'existing';
+  let naming = query.get('names') === 'scientific' ? 'scientific' : 'name'; // which name the list and labels use
   let shapes = []; // { name, label, node, ... }
   let labels;
   let listed = null; // the name highlighted from the list, if any
@@ -25,7 +26,7 @@
     map.setAttribute('viewBox', `0 0 ${photo.width} ${photo.height}`);
 
     const trees = TREES.filter(t => (set === 'new') === Boolean(t.planted));
-    shapes = Shapes.build(trees, photo, style);
+    shapes = Shapes.build(trees, photo, style, naming);
     map.replaceChildren(...shapes.map(shape => {
       shape.node = svg('g', { class: 'tree' });
       shape.node.append(svg('path', { d: shape.path }));
@@ -65,12 +66,17 @@
     if (item) highlightName(name); else listed = null;
   }
 
+  // Keeps the choices in the address, so that a view can be linked to
+  function remember(key, value) {
+    query.set(key, value);
+    try { history.replaceState(null, '', '?' + query + location.hash); } catch { /* not allowed when opened as a file */ }
+  }
+
   let wanted = photo;
   async function show(next) {
     wanted = next;
     $('photo-select').value = next.id;
-    query.set('photo', next.number || next.id);
-    try { history.replaceState(null, '', '?' + query + location.hash); } catch { /* not allowed when opened as a file */ }
+    remember('photo', next.number || next.id);
     // Wait for the picture, so that its outlines never appear over the previous one
     const picture = new Image();
     picture.src = 'photos/' + next.file;
@@ -160,6 +166,22 @@
       redraw();
     });
   }
+
+  const showNaming = () => {
+    for (const b of document.querySelectorAll('[data-naming]')) b.setAttribute('aria-pressed', b.dataset.naming === naming);
+  };
+  for (const button of document.querySelectorAll('[data-naming]')) {
+    button.addEventListener('click', () => {
+      if (button.dataset.naming === naming) return;
+      naming = button.dataset.naming;
+      remember('names', naming === 'scientific' ? 'scientific' : 'common');
+      showNaming();
+      listed = null;
+      draw();
+      list.scrollTop = 0;
+    });
+  }
+  showNaming();
 
   if (PHOTOS.length > 1) {
     $('photo-choice').hidden = false;

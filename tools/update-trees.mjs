@@ -53,7 +53,7 @@ const median = list => {
 };
 
 const all = parseCsv(await loadCsv());
-for (const column of ['Ref', 'Common name', 'Latitude', 'Longitude', 'Height', 'Spread', 'Form', 'Condition', 'Year planted', 'Year died']) {
+for (const column of ['Ref', 'Common name', 'Scientific name', 'Latitude', 'Longitude', 'Height', 'Spread', 'Form', 'Condition', 'Year planted', 'Year died']) {
   if (!all.length || !(column in all[0])) throw new Error(`The sheet has no "${column}" column`);
 }
 
@@ -90,6 +90,7 @@ const trees = usable.map(r => {
   const tree = {
     ref: r['Ref'],
     name: r['Common name'] || r['Scientific name'],
+    scientific: r['Scientific name'] || r['Common name'],
     lat: number(r['Latitude']),
     lon: number(r['Longitude']),
     spread: round(spread),

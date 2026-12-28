@@ -21,14 +21,16 @@ window.Shapes = (() => {
 
   // One shape per tree, except that trees with the same name whose crowns touch in
   // the photo share one. Largest first, so that small trees end up on top.
-  function build(trees, photo, style) {
+  // naming is the kind of name to go by: 'name' (common) or 'scientific'.
+  function build(trees, photo, style, naming = 'name') {
     const { width, height } = photo;
     const byName = new Map();
     for (const tree of trees.filter(isDrawn)) {
       const e = Geometry.crownEllipse(tree, photo.camera, width, height, style);
       if (!e || e.x < 0 || e.y < 0 || e.x > width || e.y > height) continue;
-      if (!byName.has(tree.name)) byName.set(tree.name, []);
-      byName.get(tree.name).push({ centre: [e.x, e.y], ring: Geometry.ellipsePolygon(e, SMALLEST * width / 1280) });
+      const name = tree[naming];
+      if (!byName.has(name)) byName.set(name, []);
+      byName.get(name).push({ centre: [e.x, e.y], ring: Geometry.ellipsePolygon(e, SMALLEST * width / 1280) });
     }
     const shapes = [];
     for (const [name, crowns] of byName) {

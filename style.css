@@ -20,8 +20,8 @@ button, select, input { font: inherit; }
 @media (hover: none) { .keys { display: none; } }
 
 .controls { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; margin-bottom: 12px; }
-.controls label { font-size: 14px; font-weight: 600; }
-.controls select { margin-left: 6px; padding: 5px 8px; border: 1px solid #bbb; border-radius: 4px; background: #fff; }
+.controls label { max-width: 100%; font-size: 14px; font-weight: 600; }
+.controls select { max-width: calc(100% - 6px); margin-left: 6px; padding: 5px 8px; border: 1px solid #bbb; border-radius: 4px; background: #fff; }
 
 .switch { display: inline-flex; border: 1px solid #4a7c4e; border-radius: 6px; overflow: hidden; }
 .switch button { border: 0; padding: 6px 14px; font-size: 14px; font-weight: 600; background: #fff; color: #3c6b40; cursor: pointer; }
@@ -44,7 +44,12 @@ svg .tree.on path { fill: rgba(255, 255, 255, 0.6); stroke-opacity: 1; }
   font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none;
 }
 
-.index { position: relative; background: #2f3b31; color: #fff; border-radius: 8px; min-height: 0; }
+.index { display: flex; flex-direction: column; background: #2f3b31; color: #fff; border-radius: 8px; min-height: 0; }
+.naming { display: flex; margin: 8px 8px 0; border: 1px solid #8a978c; border-radius: 6px; overflow: hidden; }
+.naming button { flex: 1 1 auto; border: 0; padding: 4px 6px; font-size: 12px; font-weight: 600; white-space: nowrap; background: transparent; color: #d5ddd6; cursor: pointer; }
+.naming button[aria-pressed="true"] { background: #d5ddd6; color: #2f3b31; }
+.naming button:focus-visible { outline-offset: -3px; }
+.names { position: relative; flex: 1; min-height: 0; }
 .index ul { position: absolute; inset: 0; overflow-y: auto; list-style: none; padding: 8px 0; scrollbar-width: thin; scrollbar-color: #8a978c transparent; }
 .index li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 12px; font-size: 13px; cursor: pointer; }
 .index li span { color: #b9c6bb; font-variant-numeric: tabular-nums; }
@@ -59,4 +64,5 @@ svg .tree.on path { fill: rgba(255, 255, 255, 0.6); stroke-opacity: 1; }
   .photo { width: 200%; }
   .index { height: 42vh; }
   .index li { padding: 7px 12px; font-size: 15px; }
+  .naming button { padding: 8px 6px; font-size: 14px; }
 }

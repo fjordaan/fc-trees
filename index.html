@@ -31,7 +31,13 @@
           <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
         </div>
       </div>
-      <nav class="index" aria-label="Trees by name"><ul id="index"></ul></nav>
+      <nav class="index" aria-label="Trees by name">
+        <div class="naming" role="group" aria-label="Which names to show">
+          <button type="button" data-naming="name" aria-pressed="true">Common name</button>
+          <button type="button" data-naming="scientific" aria-pressed="false">Scientific name</button>
+        </div>
+        <div class="names"><ul id="index"></ul></div>
+      </nav>
     </main>
 
     <footer><span id="credit"></span>. <a href="original/index.html">See the original hand-drawn map</a>.</footer>

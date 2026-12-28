@@ -7,7 +7,7 @@ An interactive map of the trees in Fulham Cemetery, drawn over an aerial photo.
 
 ## How it works
 
-The shapes are generated from the tree database (a Google Sheet), using each tree's GPS position, spread and height. Every photo has a set of calibration points, from which the position and direction of its camera are worked out. Each crown is then projected into the photo as a solid of the measured width, so perspective is taken into account. Trees with the same common name whose crowns touch are merged into one shape.
+The shapes are generated from the tree database (a Google Sheet), using each tree's GPS position, spread and height. Every photo has a set of calibration points, from which the position and direction of its camera are worked out. Each crown is then projected into the photo as a solid of the measured width, so perspective is taken into account. Trees with the same name whose crowns touch are merged into one shape. The switch above the list chooses common or scientific names, for the list, the labels and the merging alike.
 
 It is plain HTML, CSS and JavaScript with no build step, served by GitHub Pages. `index.html` can also be opened straight from disk.
 
