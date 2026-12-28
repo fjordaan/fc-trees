@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Calibrate a photo · Fulham Cemetery Tree Map</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tool { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+    .stage { overflow: auto; max-height: calc(100vh - 40px); border-radius: 8px; background: #ddd; min-height: 300px; }
+    .stage .photo { width: 100%; }
+    .stage svg { cursor: crosshair; touch-action: none; }
+    .stage text { font-weight: 700; paint-order: stroke fill; stroke: #fff; stroke-width: 0.28em; dominant-baseline: central; pointer-events: none; }
+    .guide { fill: rgba(255, 255, 255, 0.12); stroke: #fff; stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .error { stroke: #ff5a36; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: none; }
+    .mark { fill: #ffd60a; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; cursor: grab; }
+    aside h1 { font-size: 1.5em; margin-bottom: 8px; }
+    aside section { padding: 12px 0; border-top: 1px solid #ccc; }
+    aside h2 { font-size: 1em; margin-bottom: 6px; }
+    aside p { font-size: 14px; color: #555; margin-bottom: 8px; }
+    aside label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    aside input:not([type=radio], [type=range]), aside select { display: block; width: 100%; padding: 6px 8px; border: 1px solid #aaa; border-radius: 4px; background: #fff; font-weight: 400; }
+    aside input[type=range] { width: 100%; }
+    aside .button { padding: 7px 12px; border: 1px solid #4a7c4e; border-radius: 6px; background: #fff; color: #3c6b40; font-size: 14px; font-weight: 700; cursor: pointer; margin: 0 4px 6px 0; }
+    aside .button:disabled { opacity: 0.45; cursor: default; }
+    #marks { list-style: none; font-size: 13px; }
+    #marks li { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+    #marks li span:first-child { flex: 1; }
+    #marks .off { color: #b3300f; font-weight: 700; }
+    #marks button { border: 0; background: none; color: #b3300f; cursor: pointer; text-decoration: underline; }
+    #status { font-weight: 700; color: #333; }
+    @media (max-width: 768px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="tool">
+    <div class="stage">
+      <div class="photo"><img id="photo" alt=""><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    </div>
+    <aside>
+      <h1>Calibrate a photo</h1>
+      <section>
+        <h2>1. Choose the photo</h2>
+        <label>Open a new one <input type="file" id="file" accept="image/jpeg,image/png,image/webp"></label>
+        <label>Or adjust one already on the map <select id="existing"><option value="">Choose…</option></select></label>
+        <label>Zoom <input type="range" id="zoom" min="1" max="6" step="0.25" value="1"></label>
+      </section>
+      <section>
+        <h2>2. Mark things you recognise</h2>
+        <p>Pick a tree or type a position, then click it on the photo. Drag a mark to move it. Four is the minimum; eight or more, spread right across the photo, is much better.</p>
+        <label>Tree <input id="tree" list="trees" placeholder="Type a name or reference" autocomplete="off"></label>
+        <datalist id="trees"></datalist>
+        <label>What you will click <select id="at"><option value="crown">Middle of the crown</option><option value="base">Foot of the trunk</option></select></label>
+        <label>Or a point on the ground: latitude, longitude <input id="position" placeholder="51.48020, -0.21640" autocomplete="off"></label>
+        <p id="status" role="status">Choose a photo to start.</p>
+        <ul id="marks"></ul>
+      </section>
+      <section>
+        <h2>3. Save</h2>
+        <p>Put both downloads in the <code>photos</code> folder, replacing <code>photos.js</code>.</p>
+        <label>Name shown in the menu <input id="title" placeholder="Drone, looking north, May 2026"></label>
+        <label>Credit <input id="credit" placeholder="Drone photo by …"></label>
+        <button type="button" class="button" id="save-photo" disabled>Download photo</button>
+        <button type="button" class="button" id="save-list" disabled>Download photos.js</button>
+      </section>
+    </aside>
+  </div>
+
+  <script src="data/trees.js"></script>
+  <script src="photos/photos.js"></script>
+  <script src="js/geometry.js"></script>
+  <script src="js/shapes.js"></script>
+  <script src="js/calibrate.js"></script>
+</body>
+</html>

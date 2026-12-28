@@ -1,23 +1,13 @@
 # Fulham Cemetery Tree Map
 
-Interactive map showing tree locations at Fulham Cemetery. Single HTML page with embedded CSS, JavaScript, and SVG overlaid on an aerial photo.
+Interactive tree map over aerial photos. Plain HTML, CSS and classic scripts with no build step, so it works from GitHub Pages and from `file://` (no `fetch`, no ES modules in the page). See README.md for how to update the data and add photos.
 
-## Project Structure
+- `index.html`, `style.css`, `js/app.js`: the map page
+- `js/shapes.js`: crowns to merged SVG shapes
+- `js/geometry.js`: camera model, crown projection, camera solver (shared with the calibration page)
+- `calibrate.html`, `js/calibrate.js`: marks calibration points on a photo
+- `tools/update-trees.mjs`: tree database to `data/trees.js`
+- `data/trees.js`, `photos/photos.js`: generated, do not edit by hand
+- `original/`: the first version, drawn by hand in Figma. It is a backup: do not change anything in it.
 
-- `index.html` - Main page with all code embedded
-- `fulhamcemetery-aerial-photo.jpg` - Aerial background image
-
-## Important: SVG Content
-
-The SVG in `index.html` (lines ~240-728) is **auto-generated from Figma** and must not be modified, except for adding an `id` attribute. Do not:
-- Reformat or restructure the SVG
-- Modify paths, circles, or coordinates
-- Change text content or styling within the SVG
-- Add or remove SVG elements
-
-## How It Works
-
-- SVG groups (`<g>`) represent trees, identified by their `id` attribute
-- Table of contents (`.toc`) lists tree names with matching CSS classes
-- Hovering TOC items highlights corresponding tree groups on the map
-- Touch events are handled for mobile devices
+The repository is public. The sheet holds volunteers' names, so write only the columns the map needs to `data/trees.js`, and keep the sheet's address in `.sheet-url` (ignored by git).
