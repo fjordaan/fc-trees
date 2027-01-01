@@ -1,9 +1,9 @@
-# Fulham Cemetery Tree Map
+# Fulham Cemetery Treetops
 
 An interactive map of the trees in Fulham Cemetery, drawn over an aerial photo.
 
-- Map: [fjordaan.github.io/fc-trees](https://fjordaan.github.io/fc-trees/)
-- Original hand-drawn version, kept as a backup: [fjordaan.github.io/fc-trees/original](https://fjordaan.github.io/fc-trees/original/)
+- Map: [treetops.fulhamcemeteryfriends.org.uk](https://treetops.fulhamcemeteryfriends.org.uk/)
+- Original hand-drawn version, kept as a backup: [treetops.fulhamcemeteryfriends.org.uk/original](https://treetops.fulhamcemeteryfriends.org.uk/original/)
 
 ## How it works
 
@@ -27,6 +27,10 @@ This downloads the `trees_master` tab and rewrites `data/trees.js`. It needs a f
 Open `calibrate.html`, choose the photo, and mark trees or ground points you recognise. Outlines of all the trees appear once four are placed. Download the photo and `photos.js`, and put both in `photos/`. A photo menu appears on the map when there is more than one. The first entry in `photos.js` is the default.
 
 Start the file name with a number to give the photo its place in the menu: `7-far-corner.jpg` is chosen with the key 7. A number with a letter, such as `7a`, puts the photo in the menu without a key.
+
+## Link preview
+
+`share.jpg` (1200 × 630) is the picture shown when the link is pasted into a chat or social media app. The title, description and picture address are in the `<head>` of `index.html`. The picture needs a full address, so change it there if the site moves.
 
 ## Shape styles
 
